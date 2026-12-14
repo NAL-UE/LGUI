@@ -261,6 +261,7 @@ void FLGUIPrefabEditorViewportClient::Draw(const FSceneView* View, FPrimitiveDra
 		GUnrealEd->DrawComponentVisualizers(View, PDI);
 	}
 
+#if ENGINE_MAJOR_VERSION < 5 || (ENGINE_MAJOR_VERSION == 5 && ENGINE_MINOR_VERSION < 9)
 	if (GEditor->bDrawParticleHelpers == true)
 	{
 		if (View->Family->EngineShowFlags.Game)
@@ -269,6 +270,7 @@ void FLGUIPrefabEditorViewportClient::Draw(const FSceneView* View, FPrimitiveDra
 			DrawParticleSystemHelpers(View, PDI);
 		}
 	}
+#endif
 
 	Mark.Pop();
 }
